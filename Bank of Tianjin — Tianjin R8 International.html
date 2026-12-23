@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of Tianjin — Tianjin R8 International Trade Co., Ltd.</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #000;
+        }
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 24px 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .doc-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .doc-subtitle {
+            text-align: center;
+            font-size: 0.9em;
+            color: #444;
+            margin-bottom: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 0.95em;
+        }
+        td {
+            border: 1px solid #999;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        td.label {
+            width: 42%;
+            font-weight: bold;
+            background: #f7f7f7;
+        }
+        td.value {
+            width: 58%;
+            word-break: break-word;
+        }
+        .section-header td {
+            background: #e8e8e8;
+            font-weight: bold;
+            text-align: center;
+        }
+        .value-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .value-text {
+            flex: 1;
+            word-break: break-word;
+        }
+        .copy-btn {
+            font-family: Arial, sans-serif;
+            font-size: 0.68em;
+            padding: 2px 6px;
+            border: 1px solid #2a6ebb;
+            background: #fff;
+            color: #2a6ebb;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+        .copy-btn:hover { background: #e8f0fa; }
+        .copy-btn:active { transform: scale(0.96); }
+
+        .copy-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0 8px;
+            padding: 10px;
+            background: #f8f8f8;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+        .copy-bar button {
+            padding: 10px 18px;
+            font-size: 0.95em;
+            font-family: inherit;
+            border: 1px solid #2a6ebb;
+            background: #2a6ebb;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            min-width: 140px;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .copy-bar button:hover { background: #1d5a9e; }
+        .copy-bar button:active { transform: scale(0.97); }
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: sans-serif;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; }
+        @media (max-width: 600px) {
+            body { padding: 6px; font-size: 13px; }
+            .page { padding: 12px 10px; }
+            td.label { width: 44%; }
+            td.value { width: 56%; }
+            .copy-bar { flex-direction: column; align-items: stretch; padding: 8px; }
+            .copy-bar button { min-width: unset; width: 100%; padding: 12px; font-size: 1em; }
+            .copy-btn { font-size: 0.6em; padding: 1px 4px; }
+        }
+        @media print {
+            .copy-bar, .toast, .copy-btn { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .page { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page" id="documentContent">
+
+    <div class="doc-title">Bank of Tianjin — 天津银行</div>
+    <div class="doc-subtitle">Tianjin Shaoxingdao Sub-branch · Account Details</div>
+
+    <!-- ENGLISH SECTION -->
+    <table>
+        <tbody>
+            <tr class="section-header"><td colspan="2">English</td></tr>
+
+            <tr>
+                <td class="label">Company</td>
+                <td class="value">Tianjin R8 International Trade Co., Ltd.</td>
+            </tr>
+            <tr>
+                <td class="label">Address</td>
+                <td class="value">Room 311, Second Floor, Office Building No. 81 Qihang Road, Tianjin Pilot Free Trade Zone (Airport Economic Area) (Hosted by Zhengdao (Tianjin) Business Secretary Co., Ltd., Escrow No. ZDY064), China</td>
+            </tr>
+            <tr>
+                <td class="label">Postal Code</td>
+                <td class="value">300000</td>
+            </tr>
+            <tr>
+                <td class="label">Company Phone</td>
+                <td class="value">13682010811</td>
+            </tr>
+            <tr>
+                <td class="label">Bank Name</td>
+                <td class="value">Bank of Tianjin Co., Ltd., Tianjin Shaoxingdao Sub-branch</td>
+            </tr>
+            <tr>
+                <td class="label">Account Number</td>
+                <td class="value">120110101000372572</td>
+            </tr>
+            <tr>
+                <td class="label">Bank Code (CNAPS / 联行号)</td>
+                <td class="value">313110041404</td>
+            </tr>
+            <tr>
+                <td class="label">Region Code</td>
+                <td class="value">140001</td>
+            </tr>
+            <tr>
+                <td class="label">Branch Code</td>
+                <td class="value">140001</td>
+            </tr>
+            <tr>
+                <td class="label">Basic Deposit Account No.</td>
+                <td class="value">J9033741551401</td>
+            </tr>
+            <tr>
+                <td class="label">Account Opening Date</td>
+                <td class="value">2026-08-19</td>
+            </tr>
+            <tr>
+                <td class="label">Unified Social Credit Code (TIN)</td>
+                <td class="value">91120118MAKF3UG743</td>
+            </tr>
+            <tr>
+                <td class="label">Email</td>
+                <td class="value">vadimridfins@ruibatrade.cn</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- CHINESE SECTION -->
+    <table>
+        <tbody>
+            <tr class="section-header"><td colspan="2">中文</td></tr>
+
+            <tr>
+                <td class="label">公司名称</td>
+                <td class="value">天津瑞八国际贸易有限公司</td>
+            </tr>
+            <tr>
+                <td class="label">公司地址</td>
+                <td class="value">天津自贸试验区（空港经济区）启航路81 号办公楼二层311 室（正道（天津）商务秘书有限公司托管第ZDY064 号）</td>
+            </tr>
+            <tr>
+                <td class="label">邮政编码</td>
+                <td class="value">300000</td>
+            </tr>
+            <tr>
+                <td class="label">公司电话</td>
+                <td class="value">13682010811</td>
+            </tr>
+            <tr>
+                <td class="label">开户银行</td>
+                <td class="value">天津银行股份有限公司绍兴道支行</td>
+            </tr>
+            <tr>
+                <td class="label">银行账号</td>
+                <td class="value">120110101000372572</td>
+            </tr>
+            <tr>
+                <td class="label">联行号</td>
+                <td class="value">313110041404</td>
+            </tr>
+            <tr>
+                <td class="label">地区号</td>
+                <td class="value">140001</td>
+            </tr>
+            <tr>
+                <td class="label">网点号</td>
+                <td class="value">140001</td>
+            </tr>
+            <tr>
+                <td class="label">基本存款账户编号</td>
+                <td class="value">J9033741551401</td>
+            </tr>
+            <tr>
+                <td class="label">开户日期</td>
+                <td class="value">2026-08-19</td>
+            </tr>
+            <tr>
+                <td class="label">统一社会信用代码（税号）</td>
+                <td class="value">91120118MAKF3UG743</td>
+            </tr>
+            <tr>
+                <td class="label">电子邮箱</td>
+                <td class="value">vadimridfins@ruibatrade.cn</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SIGNATURE -->
+    <table>
+        <tbody>
+            <tr class="section-header"><td colspan="2">Signed / 签署人</td></tr>
+            <tr>
+                <td class="label">Name / 姓名</td>
+                <td class="value">Ridfins Vadim / 里德芬斯基·瓦季姆</td>
+            </tr>
+            <tr>
+                <td class="label">Title / 职务</td>
+                <td class="value">Legal Representative / General Manager / 法定代表人 / 总经理</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="copy-bar">
+    <button type="button" onclick="copyAll()">📋 Копировать всё</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('Скопировано');
+        } catch (e) {
+            showToast('Ошибка копирования');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Скопировано: ' + text.substring(0, 30) + (text.length > 30 ? '…' : ''));
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('td.value').forEach(td => {
+            if (td.querySelector('.copy-btn')) return;
+            const text = td.textContent.trim();
+            if (!text) return;
+            td.innerHTML = '';
+            const wrap = document.createElement('div');
+            wrap.className = 'value-wrap';
+            const span = document.createElement('span');
+            span.className = 'value-text';
+            span.textContent = text;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = 'Копировать';
+            btn.title = 'Копировать значение';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyTextToClipboard(text);
+            });
+            wrap.appendChild(span);
+            wrap.appendChild(btn);
+            td.appendChild(wrap);
+        });
+    });
+
+    function copyAll() {
+        const content = document.getElementById('documentContent');
+        const clone = content.cloneNode(true);
+        clone.querySelectorAll('.copy-btn').forEach(el => el.remove());
+
+        let text = clone.innerText || clone.textContent || '';
+        text = text.replace(/\n{3,}/g, '\n\n');
+        text = text.replace(/[ \t]+/g, ' ');
+        text = text.replace(/\n /g, '\n');
+        text = text.trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ Весь документ скопирован');
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+</script>
+
+</body>
+</html>

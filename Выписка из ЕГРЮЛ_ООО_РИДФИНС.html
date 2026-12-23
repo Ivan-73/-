@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выписка из ЕГРЮЛ — ООО "РИДФИНС"</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #000;
+        }
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        h1 {
+            font-size: 1.5em;
+            text-align: center;
+            margin: 0 0 6px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .subtitle { text-align: center; font-size: 0.95em; margin-bottom: 2px; }
+        .doc-number {
+            text-align: center;
+            font-size: 0.95em;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .doc-date-label { text-align: center; font-size: 0.85em; color: #333; margin-bottom: 10px; }
+        .intro { text-align: center; margin: 10px 0 16px; font-size: 0.95em; }
+        .ogrn-row, .inn-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 8px 0;
+            font-size: 0.95em;
+        }
+        .ogrn-row .label, .inn-row .label { font-weight: bold; margin-right: 4px; }
+        .digit-box {
+            display: inline-block;
+            border: 1px solid #333;
+            padding: 1px 4px;
+            min-width: 18px;
+            text-align: center;
+            font-family: "Courier New", monospace;
+            font-size: 0.95em;
+            background: #fafafa;
+        }
+        .date-line { text-align: center; margin: 14px 0 6px; font-size: 0.95em; }
+        .date-line .date-value { font-weight: bold; }
+        .date-labels { text-align: center; font-size: 0.75em; color: #555; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 0.9em; }
+        th, td { border: 1px solid #999; padding: 5px 7px; vertical-align: top; text-align: left; }
+        th { background: #e8e8e8; font-weight: bold; text-align: center; }
+        td.num { text-align: center; width: 36px; white-space: nowrap; }
+        td.indicator { width: 42%; }
+        td.value { width: 50%; word-break: break-word; }
+        .section-header td { background: #f5f5f5; font-weight: bold; text-align: center; }
+        .subsection td { background: #fafafa; font-style: italic; text-align: center; }
+        .empty-row td { height: 8px; padding: 2px; background: #fff; }
+
+        /* Новые стили для кнопок копирования */
+        .value-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .value-text {
+            flex: 1;
+            word-break: break-word;
+        }
+        .copy-btn {
+            font-family: Arial, sans-serif;
+            font-size: 0.65em;
+            padding: 2px 6px;
+            border: 1px solid #2a6ebb;
+            background: #fff;
+            color: #2a6ebb;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+        .copy-btn:hover { background: #e8f0fa; }
+        .copy-btn:active { transform: scale(0.96); }
+        .copy-btn-inline {
+            font-family: Arial, sans-serif;
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border: 1px solid #2a6ebb;
+            background: #fff;
+            color: #2a6ebb;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            margin-left: 8px;
+        }
+        .copy-btn-inline:hover { background: #e8f0fa; }
+        .copy-btn-inline:active { transform: scale(0.96); }
+
+        .copy-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0 8px;
+            padding: 10px;
+            background: #f8f8f8;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+        .copy-bar button {
+            padding: 10px 18px;
+            font-size: 0.95em;
+            font-family: inherit;
+            border: 1px solid #2a6ebb;
+            background: #2a6ebb;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            min-width: 140px;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .copy-bar button:hover { background: #1d5a9e; }
+        .copy-bar button:active { transform: scale(0.97); }
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: sans-serif;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; }
+        .footer-img { text-align: center; margin: 14px 0 4px; }
+        .footer-img img { max-width: 100%; height: auto; max-height: 120px; }
+        .footer-text {
+            text-align: center;
+            font-size: 0.8em;
+            color: #444;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+        @media (max-width: 600px) {
+            body { padding: 6px; font-size: 13px; }
+            .page { padding: 10px 8px; }
+            td.num { width: 28px; }
+            td.indicator { width: 40%; }
+            td.value { width: 52%; }
+            .copy-bar { flex-direction: column; align-items: stretch; padding: 8px; }
+            .copy-bar button { min-width: unset; width: 100%; padding: 12px; font-size: 1em; }
+            .digit-box { min-width: 15px; padding: 0 2px; font-size: 0.85em; }
+            .copy-btn { font-size: 0.55em; padding: 1px 4px; }
+            .copy-btn-inline { font-size: 0.65em; padding: 2px 6px; margin-left: 4px; }
+        }
+        @media print {
+            .copy-bar, .toast, .copy-btn, .copy-btn-inline { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .page { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page" id="documentContent">
+
+    <h1>ВЫПИСКА из Единого государственного реестра юридических лиц</h1>
+
+    <div class="doc-number">21.10.2026 № ЮЭ9965-26-216990096</div>
+    <div class="doc-date-label">дата формирования выписки</div>
+
+    <div class="intro">Настоящая выписка содержит сведения о юридическом лице</div>
+
+    <div class="ogrn-row">
+        <span class="label">ОГРН</span>
+        <span class="digit-box">1</span>
+        <span class="digit-box">2</span>
+        <span class="digit-box">4</span>
+        <span class="digit-box">2</span>
+        <span class="digit-box">3</span>
+        <span class="digit-box">0</span>
+        <span class="digit-box">0</span>
+        <span class="digit-box">0</span>
+        <span class="digit-box">1</span>
+        <span class="digit-box">5</span>
+        <span class="digit-box">4</span>
+        <span class="digit-box">4</span>
+        <span class="digit-box">0</span>
+    </div>
+
+    <div class="inn-row">
+        <span class="label">ИНН</span>
+        <span class="digit-box">2</span>
+        <span class="digit-box">3</span>
+        <span class="digit-box">6</span>
+        <span class="digit-box">6</span>
+        <span class="digit-box">0</span>
+        <span class="digit-box">4</span>
+        <span class="digit-box">7</span>
+        <span class="digit-box">5</span>
+        <span class="digit-box">4</span>
+        <span class="digit-box">0</span>
+    </div>
+
+    <div class="date-line">
+        включенные в Единый государственный реестр юридических лиц по состоянию на
+        «&nbsp;21&nbsp;»&nbsp;октября&nbsp;2026&nbsp;г.
+    </div>
+    <div class="date-labels">число&nbsp;&nbsp;&nbsp;&nbsp;месяц прописью&nbsp;&nbsp;&nbsp;&nbsp;год</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>No п/п</th>
+                <th>Наименование показателя</th>
+                <th>Значение показателя</th>
+            </tr>
+            <tr>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="section-header"><td colspan="3">Наименование</td></tr>
+            <tr><td class="num">1</td><td class="indicator">Полное наименование на русском языке</td><td class="value">ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ "РИДФИНС"</td></tr>
+            <tr><td class="num">2</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи, содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">3</td><td class="indicator">Сокращенное наименование на русском языке</td><td class="value">ООО "РИДФИНС"</td></tr>
+            <tr><td class="num">4</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи, содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о наличии у юридического лица наименования на языках народов Российской Федерации и (или) на иностранных языках(сведения указываются по Общероссийскому классификатору информации о населении (ОКИН ОК 018 – 2014 фасет 04))</td></tr>
+            <tr><td class="num">5</td><td class="indicator">Код и наименование языка народов Российской Федерации или иностранного языка</td><td class="value">016Английский</td></tr>
+            <tr><td class="num">6</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи, содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о наличии у юридического лица наименования на английском языке</td></tr>
+            <tr><td class="num">7</td><td class="indicator">Полное наименование на английском языке</td><td class="value">LIMITED LIABILITY COMPANY "RIDFINS"</td></tr>
+            <tr><td class="num">8</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">9</td><td class="indicator">Сокращенное наименование на английском языке</td><td class="value">"RIDFINS" LLC</td></tr>
+            <tr><td class="num">10</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Место нахождения и адрес юридического лица</td></tr>
+            <tr><td class="num">11</td><td class="indicator">Место нахождения юридического лица</td><td class="value">КРАСНОЯРСКИЙ КРАЙ,Г.О. ЗАТО ГОРОД ЖЕЛЕЗНОГОРСК,Г. ЖЕЛЕЗНОГОРСК</td></tr>
+            <tr><td class="num">12</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">224240058498515.11.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">13</td><td class="indicator">Адрес юридического лица</td><td class="value">662971,КРАСНОЯРСКИЙ КРАЙ,Г.О. ЗАТО ГОРОД ЖЕЛЕЗНОГОРСК,Г. ЖЕЛЕЗНОГОРСК,УЛ. СВЕРДЛОВА,Д. 16,КВ. 7</td></tr>
+            <tr><td class="num">14</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">224240058498515.11.2024</td></tr>
+            <tr><td class="num">15</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи опереименовании / переподчиненииадресного объекта</td><td class="value">225240157361022.08.2025</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Адрес электронной почты</td></tr>
+            <tr><td class="num">16</td><td class="indicator">E-mail</td><td class="value">RIDFINS@MAIL.RU</td></tr>
+            <tr><td class="num">17</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о регистрации</td></tr>
+            <tr><td class="num">18</td><td class="indicator">Способ образования</td><td class="value">Создание юридического лица</td></tr>
+            <tr><td class="num">19</td><td class="indicator">ОГРН</td><td class="value">1242300015440</td></tr>
+            <tr><td class="num">20</td><td class="indicator">Дата регистрации</td><td class="value">20.03.2024</td></tr>
+            <tr><td class="num">21</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о регистрирующем органе по месту нахождения юридического лица</td></tr>
+            <tr><td class="num">22</td><td class="indicator">Наименование регистрирующего органа</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr><td class="num">23</td><td class="indicator">Адрес регистрирующего органа</td><td class="value">,660133,,Красноярск г,,ПартизанаЖелезняка ул,46,,</td></tr>
+            <tr><td class="num">24</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">224240058502915.11.2024</td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о лице, имеющем право без доверенности действовать от имени юридического лица</td></tr>
+            <tr><td class="num">25</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ сведений о данном лице</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">26</td><td class="indicator">ФамилияИмяОтчество</td><td class="value">РИДФИНСВАДИМЕВГЕНЬЕВИЧ</td></tr>
+            <tr><td class="num">27</td><td class="indicator">ИНН</td><td class="value">245209255177</td></tr>
+            <tr><td class="num">28</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">29</td><td class="indicator">Должность</td><td class="value">ГЕНЕРАЛЬНЫЙ ДИРЕКТОР</td></tr>
+            <tr><td class="num">30</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">31</td><td class="indicator">Пол</td><td class="value">мужской</td></tr>
+            <tr><td class="num">32</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">33</td><td class="indicator">Гражданство</td><td class="value">гражданин Российской Федерации</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения об уставном капитале / складочном капитале / уставном фонде / паевом фонде</td></tr>
+            <tr><td class="num">34</td><td class="indicator">Вид</td><td class="value">УСТАВНЫЙ КАПИТАЛ</td></tr>
+            <tr><td class="num">35</td><td class="indicator">Размер (в рублях)</td><td class="value">10000</td></tr>
+            <tr><td class="num">36</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения об участниках / учредителях юридического лица</td></tr>
+            <tr><td class="num">37</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ сведений оданном лице</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">38</td><td class="indicator">ФамилияИмяОтчество</td><td class="value">РИДФИНСВАДИМЕВГЕНЬЕВИЧ</td></tr>
+            <tr><td class="num">39</td><td class="indicator">ИНН</td><td class="value">245209255177</td></tr>
+            <tr><td class="num">40</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">41</td><td class="indicator">Пол</td><td class="value">мужской</td></tr>
+            <tr><td class="num">42</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">43</td><td class="indicator">Гражданство</td><td class="value">гражданин Российской Федерации</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">44</td><td class="indicator">Номинальная стоимость доли (в рублях)</td><td class="value">10000</td></tr>
+            <tr><td class="num">45</td><td class="indicator">Размер доли (в процентах)</td><td class="value">100</td></tr>
+            <tr><td class="num">46</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения об учете в налоговом органе</td></tr>
+            <tr><td class="num">47</td><td class="indicator">ИНН юридического лица</td><td class="value">2366047540</td></tr>
+            <tr><td class="num">48</td><td class="indicator">КПП юридического лица</td><td class="value">245201001</td></tr>
+            <tr><td class="num">49</td><td class="indicator">Дата постановки на учет в налоговоморгане</td><td class="value">15.11.2024</td></tr>
+            <tr><td class="num">50</td><td class="indicator">Сведения о налоговом органе, в которомюридическое лицо состоит (дляюридических лиц, прекратившихдеятельность - состояло) на учете</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 24 по Красноярскомукраю</td></tr>
+            <tr><td class="num">51</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">224240058500715.11.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о регистрации в качестве страхователя в территориальном органеСоциального фонда России</td></tr>
+            <tr><td class="num">52</td><td class="indicator">Регистрационный номер страхователя</td><td class="value">1114353863</td></tr>
+            <tr><td class="num">53</td><td class="indicator">Дата постановки на учет</td><td class="value">19.11.2024</td></tr>
+            <tr><td class="num">54</td><td class="indicator">Наименование территориального органаСоциального Фонда России</td><td class="value">Отделение Фонда пенсионного исоциального страхования РоссийскойФедерации по Красноярскому краю</td></tr>
+            <tr><td class="num">55</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">225240154091708.08.2025</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о видах экономической деятельности по Общероссийскому классификаторувидов экономической деятельности</td></tr>
+            <tr class="section-header"><td colspan="3">Сведения заявительного типа</td></tr>
+            <tr class="section-header"><td colspan="3">Сведения об основном виде деятельности</td></tr>
+            <tr class="subsection"><td></td><td colspan="2">(ОКВЭД ОК 029-2014 (КДЕС Ред. 2))</td></tr>
+            <tr><td class="num">56</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.11 Торговля легковыми автомобилями игрузовыми автомобилями малойгрузоподъемности</td></tr>
+            <tr><td class="num">57</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240110499722.09.2026</td></tr>
+            <tr class="section-header"><td colspan="3">Сведения о дополнительных видах деятельности</td></tr>
+            <tr class="subsection"><td></td><td colspan="2">(ОКВЭД ОК 029-2014 (КДЕС Ред. 2))</td></tr>
+            <tr class="section-header"><td colspan="3">1</td></tr>
+            <tr><td class="num">58</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.31 Торговля оптовая автомобильнымидеталями, узлами и принадлежностями</td></tr>
+            <tr><td class="num">59</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240110499722.09.2026</td></tr>
+            <tr class="section-header"><td colspan="3">2</td></tr>
+            <tr><td class="num">60</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.32 Торговля розничная автомобильнымидеталями, узлами и принадлежностями</td></tr>
+            <tr><td class="num">61</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240110499722.09.2026</td></tr>
+            <tr class="section-header"><td colspan="3">3</td></tr>
+            <tr><td class="num">62</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.40.1 Торговля оптовая мотоциклами, ихдеталями, узлами и принадлежностями</td></tr>
+            <tr><td class="num">63</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240110499722.09.2026</td></tr>
+            <tr class="section-header"><td colspan="3">4</td></tr>
+            <tr><td class="num">64</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.40.2 Торговля розничная мотоциклами,их деталями, составными частями ипринадлежностями в специализированныхмагазинах</td></tr>
+            <tr><td class="num">65</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr class="section-header"><td colspan="3">5</td></tr>
+            <tr><td class="num">66</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">45.40.3 Торговля розничная мотоциклами,их деталями, узлами и принадлежностямипрочая</td></tr>
+            <tr><td class="num">67</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr class="section-header"><td colspan="3">6</td></tr>
+            <tr><td class="num">68</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">46.49.49 Торговля оптовая прочимипотребительскими товарами, невключенными в другие группировки</td></tr>
+            <tr><td class="num">69</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240093368316.06.2026</td></tr>
+            <tr class="section-header"><td colspan="3">7</td></tr>
+            <tr><td class="num">70</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">46.52 Торговля оптовая электронным ителекоммуникационным оборудованием иего запасными частями</td></tr>
+            <tr><td class="num">71</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240093368316.06.2026</td></tr>
+            <tr class="section-header"><td colspan="3">8</td></tr>
+            <tr><td class="num">72</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">46.69 Торговля оптовая прочими машинамии оборудованием</td></tr>
+            <tr><td class="num">73</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240093368316.06.2026</td></tr>
+            <tr class="section-header"><td colspan="3">9</td></tr>
+            <tr><td class="num">74</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">46.69.5 Торговля оптоваяпроизводственным электротехническимоборудованием, машинами, аппаратурой иматериалами</td></tr>
+            <tr><td class="num">75</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240093368316.06.2026</td></tr>
+            <tr class="section-header"><td colspan="3">10</td></tr>
+            <tr><td class="num">76</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">46.90 Торговля оптоваянеспециализированная</td></tr>
+            <tr><td class="num">77</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr class="section-header"><td colspan="3">11</td></tr>
+            <tr><td class="num">78</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">47.91 Торговля розничная по почте или поинформационно-коммуникационной сетиИнтернет</td></tr>
+            <tr><td class="num">79</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr class="section-header"><td colspan="3">12</td></tr>
+            <tr><td class="num">80</td><td class="indicator">Код и наименование вида деятельности</td><td class="value">47.91.2 Торговля розничная,осуществляемая непосредственно припомощи информационно-коммуникационной сети Интернет</td></tr>
+            <tr><td class="num">81</td><td class="indicator">ГРН и дата внесения в ЕГРЮЛ записи,содержащей указанные сведения</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+
+            <tr class="section-header"><td colspan="3">Сведения о записях, внесенных в Единый государственный реестр юридических лиц</td></tr>
+            <tr class="section-header"><td colspan="3">1</td></tr>
+            <tr><td class="num">82</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Создание юридического лица</td></tr>
+            <tr><td class="num">83</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">124230001544020.03.2024</td></tr>
+            <tr><td class="num">84</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 16 поКраснодарскому краю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">85</td><td class="indicator">Наименование документа</td><td class="value">P11001 Заявление о создании ЮЛ</td></tr>
+            <tr><td class="num">86</td><td class="indicator">Дата документа</td><td class="value">15.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">87</td><td class="indicator">Наименование документа</td><td class="value">Учредительный документ ЮЛ</td></tr>
+            <tr><td class="num">88</td><td class="indicator">Дата документа</td><td class="value">14.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">89</td><td class="indicator">Наименование документа</td><td class="value">Решение о создании ЮЛ в виде протокола,договора или иного документа всоответствии с законодательством РФ</td></tr>
+            <tr><td class="num">90</td><td class="indicator">Дата документа</td><td class="value">14.03.2024</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">91</td><td class="indicator">Наименование документа</td><td class="value">ГАРАНТИЙНОЕ ПИСЬМО</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">92</td><td class="indicator">Наименование документа</td><td class="value">СВИДЕТЕЛЬСТВО</td></tr>
+            <tr class="section-header"><td colspan="3">2</td></tr>
+            <tr><td class="num">93</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений об учетеюридического лица в налоговом органе</td></tr>
+            <tr><td class="num">94</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224230029662120.03.2024</td></tr>
+            <tr><td class="num">95</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 16 поКраснодарскому краю</td></tr>
+            <tr class="section-header"><td colspan="3">3</td></tr>
+            <tr><td class="num">96</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений о регистрацииюридического лица в качестве страхователяв территориальном органе Пенсионногофонда Российской Федерации</td></tr>
+            <tr><td class="num">97</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224230029913021.03.2024</td></tr>
+            <tr><td class="num">98</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 16 поКраснодарскому краю</td></tr>
+            <tr class="section-header"><td colspan="3">4</td></tr>
+            <tr><td class="num">99</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений о регистрации юридического лица в качестве страхователя в исполнительном органе Фонда социального страхования Российской Федерации</td></tr>
+            <tr><td class="num">100</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224230030757723.03.2024</td></tr>
+            <tr><td class="num">101</td><td class="indicator">Наименование регистрирующего органа, которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральной налоговой службы No 16 по Краснодарскому краю</td></tr>
+            <tr class="section-header"><td colspan="3">5</td></tr>
+            <tr><td class="num">102</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Внесение изменений в сведения, содержащиеся в Едином государственном реестре юридических лиц, в связи с переименованием (переподчинением) адресных объектов</td></tr>
+            <tr><td class="num">103</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224230086976518.07.2024</td></tr>
+            <tr><td class="num">104</td><td class="indicator">Наименование регистрирующего органа, которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральной налоговой службы No 16 по Краснодарскому краю</td></tr>
+            <tr class="section-header"><td colspan="3">6</td></tr>
+            <tr><td class="num">105</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Государственная регистрация изменений, внесенных в учредительный документ юридического лица, и внесение изменений в сведения о юридическом лице, содержащиеся в ЕГРЮЛ</td></tr>
+            <tr><td class="num">106</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224240058498515.11.2024</td></tr>
+            <tr><td class="num">107</td><td class="indicator">Наименование регистрирующего органа, которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральной налоговой службы No 23 по Красноярскому краю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">108</td><td class="indicator">Наименование документа</td><td class="value">Изменения в учредительный документ ЮЛ</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">109</td><td class="indicator">Наименование документа</td><td class="value">Решение о внесении изменений в учредительный документ ЮЛ, либо иное решение или документ, на основании которого вносятся данные изменения</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">110</td><td class="indicator">Наименование документа</td><td class="value">P13014 Заявление об изменении учр.документа и/или иных сведений о ЮЛ</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">111</td><td class="indicator">Наименование документа</td><td class="value">Иной докум. в соотв.с законодательством РФ</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr><td class="num">112</td><td class="indicator">Наименование документа</td><td class="value">Иной докум. в соотв.с законодательством РФ</td></tr>
+            <tr class="section-header"><td colspan="3">7</td></tr>
+            <tr><td class="num">113</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений об учете юридического лица в налоговом органе</td></tr>
+            <tr><td class="num">114</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224240058499615.11.2024</td></tr>
+            <tr><td class="num">115</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="section-header"><td colspan="3">8</td></tr>
+            <tr><td class="num">116</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений об учетеюридического лица в налоговом органе</td></tr>
+            <tr><td class="num">117</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">224240058500715.11.2024</td></tr>
+            <tr><td class="num">118</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="section-header"><td colspan="3">9</td></tr>
+            <tr><td class="num">119</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений о регистрацииюридического лица в качестве страхователяв Социальном фонде РоссийскойФедерации (обязательное социальноестрахование)</td></tr>
+            <tr><td class="num">120</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">225240154090608.08.2025</td></tr>
+            <tr><td class="num">121</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">122</td><td class="indicator">Наименование документа</td><td class="value">Сведения о регистрации ЮЛ по ОСС</td></tr>
+            <tr><td class="num">123</td><td class="indicator">Дата документа</td><td class="value">08.08.2025</td></tr>
+            <tr class="section-header"><td colspan="3">10</td></tr>
+            <tr><td class="num">124</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Представление сведений о регистрацииюридического лица в качестве страхователяв Социальном фонде РоссийскойФедерации (обязательное пенсионноестрахование)</td></tr>
+            <tr><td class="num">125</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">225240154091708.08.2025</td></tr>
+            <tr><td class="num">126</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">127</td><td class="indicator">Наименование документа</td><td class="value">Сведения о регистрации ЮЛ по ОПС</td></tr>
+            <tr><td class="num">128</td><td class="indicator">Дата документа</td><td class="value">08.08.2025</td></tr>
+            <tr class="section-header"><td colspan="3">11</td></tr>
+            <tr><td class="num">129</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Внесение изменений в сведения,содержащиеся в Едином государственномреестре юридических лиц, в связи спереименованием (переподчинением)адресных объектов</td></tr>
+            <tr><td class="num">130</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">225240157361022.08.2025</td></tr>
+            <tr><td class="num">131</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="section-header"><td colspan="3">12</td></tr>
+            <tr><td class="num">132</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Изменение сведений о юридическом лице,содержащихся в Едином государственномреестре юридических лиц</td></tr>
+            <tr><td class="num">133</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">226240034346701.04.2026</td></tr>
+            <tr><td class="num">134</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">135</td><td class="indicator">Наименование документа</td><td class="value">P13014 Заявление об измененииучр.документа и/или иных сведений о ЮЛ</td></tr>
+            <tr class="section-header"><td colspan="3">13</td></tr>
+            <tr><td class="num">136</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Изменение сведений о юридическом лице,содержащихся в Едином государственномреестре юридических лиц</td></tr>
+            <tr><td class="num">137</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">226240093368316.06.2026</td></tr>
+            <tr><td class="num">138</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+            <tr><td class="num">139</td><td class="indicator">Наименование документа</td><td class="value">P13014 Заявление об измененииучр.документа и/или иных сведений о ЮЛ</td></tr>
+            <tr class="section-header"><td colspan="3">14</td></tr>
+            <tr><td class="num">140</td><td class="indicator">Причина внесения записи в ЕГРЮЛ</td><td class="value">Изменение сведений о юридическом лице,содержащихся в Едином государственномреестре юридических лиц</td></tr>
+            <tr><td class="num">141</td><td class="indicator">ГРН и дата внесения записи в ЕГРЮЛ</td><td class="value">226240110499722.09.2026</td></tr>
+            <tr><td class="num">142</td><td class="indicator">Наименование регистрирующего органа,которым запись внесена в ЕГРЮЛ</td><td class="value">Межрайонная инспекция Федеральнойналоговой службы No 23 по Красноярскомукраю</td></tr>
+            <tr class="empty-row"><td colspan="3"></td></tr>
+            <tr class="subsection"><td></td><td colspan="2">Сведения о документах, представленных при внесении записи в ЕГРЮЛ</td></tr>
+        </tbody>
+    </table>
+
+    <div class="footer-img">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='120' viewBox='0 0 300 120'%3E%3Crect width='300' height='120' fill='%23f0f0f0'/%3E%3Ctext x='150' y='60' text-anchor='middle' font-family='Arial' font-size='14' fill='%23999'%3E[изображение]%3C/text%3E%3C/svg%3E" alt="Логотип ФНС">
+    </div>
+    <div class="footer-text">
+        Выписка сформирована на сайте ФНС России по адресу https://egrul.nalog.ru
+    </div>
+
+</div>
+
+<div class="copy-bar">
+    <button type="button" onclick="copyAll()">📋 Копировать всё</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('Скопировано');
+        } catch (e) {
+            showToast('Ошибка копирования');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Скопировано: ' + text.substring(0, 30) + (text.length > 30 ? '…' : ''));
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // 1. Кнопки для всех td.value
+        document.querySelectorAll('td.value').forEach(td => {
+            if (td.querySelector('.copy-btn')) return;
+            const text = td.textContent.trim();
+            if (!text) return;
+            td.innerHTML = '';
+            const wrap = document.createElement('div');
+            wrap.className = 'value-wrap';
+            const span = document.createElement('span');
+            span.className = 'value-text';
+            span.textContent = text;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = 'Копировать';
+            btn.title = 'Копировать значение';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyTextToClipboard(text);
+            });
+            wrap.appendChild(span);
+            wrap.appendChild(btn);
+            td.appendChild(wrap);
+        });
+
+        // 2. Кнопка для ОГРН (верхний ряд)
+        const ogrnRow = document.querySelector('.ogrn-row');
+        if (ogrnRow) {
+            const digits = Array.from(ogrnRow.querySelectorAll('.digit-box')).map(el => el.textContent).join('');
+            if (digits) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'copy-btn-inline';
+                btn.textContent = 'Копировать';
+                btn.title = 'Копировать ОГРН';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyTextToClipboard(digits);
+                });
+                ogrnRow.appendChild(btn);
+            }
+        }
+
+        // 3. Кнопка для ИНН (верхний ряд)
+        const innRow = document.querySelector('.inn-row');
+        if (innRow) {
+            const digits = Array.from(innRow.querySelectorAll('.digit-box')).map(el => el.textContent).join('');
+            if (digits) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'copy-btn-inline';
+                btn.textContent = 'Копировать';
+                btn.title = 'Копировать ИНН';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyTextToClipboard(digits);
+                });
+                innRow.appendChild(btn);
+            }
+        }
+
+        // 4. Кнопка для номера выписки
+        const docNumber = document.querySelector('.doc-number');
+        if (docNumber) {
+            const text = docNumber.textContent.trim();
+            if (text) {
+                docNumber.innerHTML = '';
+                const span = document.createElement('span');
+                span.textContent = text;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'copy-btn-inline';
+                btn.textContent = 'Копировать';
+                btn.title = 'Копировать номер выписки';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyTextToClipboard(text);
+                });
+                docNumber.appendChild(span);
+                docNumber.appendChild(btn);
+            }
+        }
+    });
+
+    function copyAll() {
+        const content = document.getElementById('documentContent');
+        const clone = content.cloneNode(true);
+
+        // Удаляем все кнопки копирования
+        clone.querySelectorAll('.copy-btn, .copy-btn-inline').forEach(el => el.remove());
+
+        // Преобразуем ОГРН и ИНН в плоский текст
+        const ogrnRow = clone.querySelector('.ogrn-row');
+        if (ogrnRow) {
+            const digits = Array.from(ogrnRow.querySelectorAll('.digit-box')).map(el => el.textContent).join('');
+            const label = ogrnRow.querySelector('.label')?.textContent || 'ОГРН';
+            ogrnRow.replaceWith(document.createTextNode(label + ' ' + digits));
+        }
+        const innRow = clone.querySelector('.inn-row');
+        if (innRow) {
+            const digits = Array.from(innRow.querySelectorAll('.digit-box')).map(el => el.textContent).join('');
+            const label = innRow.querySelector('.label')?.textContent || 'ИНН';
+            innRow.replaceWith(document.createTextNode(label + ' ' + digits));
+        }
+
+        // Удаляем изображение-заглушку
+        const footerImg = clone.querySelector('.footer-img');
+        if (footerImg) footerImg.remove();
+
+        let text = clone.innerText || clone.textContent || '';
+        text = text.replace(/\n{3,}/g, '\n\n');
+        text = text.replace(/[ \t]+/g, ' ');
+        text = text.replace(/\n /g, '\n');
+        text = text.trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ Весь документ скопирован');
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+</script>
+
+</body>
+</html>

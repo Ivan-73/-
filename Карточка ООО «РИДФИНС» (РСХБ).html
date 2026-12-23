@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточка ООО «РИДФИНС» (РСХБ)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #000;
+        }
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 24px 28px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .doc-title {
+            text-align: center;
+            font-size: 1.25em;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .doc-subtitle {
+            text-align: center;
+            font-size: 0.9em;
+            color: #444;
+            margin-bottom: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            font-size: 0.95em;
+        }
+        td {
+            border: 1px solid #999;
+            padding: 6px 8px;
+            vertical-align: top;
+        }
+        td.label {
+            width: 44%;
+            font-weight: bold;
+            background: #f7f7f7;
+        }
+        td.value {
+            width: 56%;
+            word-break: break-word;
+        }
+        .section-header td {
+            background: #e8e8e8;
+            font-weight: bold;
+            text-align: center;
+        }
+        .value-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+        .value-text {
+            flex: 1;
+            word-break: break-word;
+        }
+        .copy-btn {
+            font-family: Arial, sans-serif;
+            font-size: 0.68em;
+            padding: 2px 6px;
+            border: 1px solid #2a6ebb;
+            background: #fff;
+            color: #2a6ebb;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+        .copy-btn:hover { background: #e8f0fa; }
+        .copy-btn:active { transform: scale(0.96); }
+
+        .copy-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 16px 0 8px;
+            padding: 10px;
+            background: #f8f8f8;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+        }
+        .copy-bar button {
+            padding: 10px 18px;
+            font-size: 0.95em;
+            font-family: inherit;
+            border: 1px solid #2a6ebb;
+            background: #2a6ebb;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            min-width: 140px;
+            transition: background 0.15s, transform 0.1s;
+        }
+        .copy-bar button:hover { background: #1d5a9e; }
+        .copy-bar button:active { transform: scale(0.97); }
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: sans-serif;
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; }
+        @media (max-width: 600px) {
+            body { padding: 6px; font-size: 13px; }
+            .page { padding: 12px 10px; }
+            td.label { width: 46%; }
+            td.value { width: 54%; }
+            .copy-bar { flex-direction: column; align-items: stretch; padding: 8px; }
+            .copy-bar button { min-width: unset; width: 100%; padding: 12px; font-size: 1em; }
+            .copy-btn { font-size: 0.6em; padding: 1px 4px; }
+        }
+        @media print {
+            .copy-bar, .toast, .copy-btn { display: none !important; }
+            body { background: #fff; padding: 0; }
+            .page { box-shadow: none; padding: 0; max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page" id="documentContent">
+
+    <div class="doc-title">ООО «РИДФИНС» (c 20.03.2024 г.)</div>
+    <div class="doc-subtitle">Карточка организации · Россельхозбанк</div>
+
+    <table>
+        <tbody>
+            <tr class="section-header"><td colspan="2">Наименование</td></tr>
+            <tr>
+                <td class="label">Полное наименование в соответствии с учредительными документами</td>
+                <td class="value">Общество с ограниченной ответственностью «РИДФИНС»</td>
+            </tr>
+            <tr>
+                <td class="label">Сокращенное наименование</td>
+                <td class="value">ООО "РИДФИНС"</td>
+            </tr>
+
+            <tr class="section-header"><td colspan="2">Сведения об учредителях, собственниках имущества, иных лицах, которые могут давать обязательные для юридического лица указания, либо иным образом определять его решения, в том числе сведения об основном или преобладающем участвующем обществе, холдинговой компании</td></tr>
+            <tr>
+                <td class="label">Участники / Доля</td>
+                <td class="value">Ридфинс Вадим Евгеньевич, 100%</td>
+            </tr>
+
+            <tr class="section-header"><td colspan="2">Руководитель организации</td></tr>
+            <tr>
+                <td class="label">Генеральный директор</td>
+                <td class="value">Ридфинс Вадим Евгеньевич</td>
+            </tr>
+            <tr>
+                <td class="label">Главный бухгалтер</td>
+                <td class="value">Ридфинс Вадим Евгеньевич (ridfinsvadim@yandex.ru)</td>
+            </tr>
+            <tr>
+                <td class="label">Полномочия директора</td>
+                <td class="value">На основании Устава</td>
+            </tr>
+            <tr>
+                <td class="label">Дата государственной регистрации</td>
+                <td class="value">20.03.22024</td>
+            </tr>
+            <tr>
+                <td class="label">Место государственной регистрации</td>
+                <td class="value">Красноярский край, г. ЗАТО город Железногорск</td>
+            </tr>
+            <tr>
+                <td class="label">Юридический адрес в соответствии с учредительными документами</td>
+                <td class="value">662971,Россия,Красноярский край,ЗАТО город Железногорск г.о.,,г. Железногорск,,ул. Свердлова,д. 16, кв. 7</td>
+            </tr>
+            <tr>
+                <td class="label">Почтовый адрес</td>
+                <td class="value">662971,Россия,Красноярский край,ЗАТО город Железногорск г.о.,,г. Железногорск,,ул. Свердлова,д. 16, кв. 7</td>
+            </tr>
+            <tr>
+                <td class="label">Номера контактных телефонов</td>
+                <td class="value">Генеральный директор +7 9933157101</td>
+            </tr>
+            <tr>
+                <td class="label">Адрес электронной почти e-mail</td>
+                <td class="value">ridfinsvadim@yandex.ru</td>
+            </tr>
+            <tr>
+                <td class="label">Идентификационный номер налогоплательщика ИНН</td>
+                <td class="value">2366047540</td>
+            </tr>
+            <tr>
+                <td class="label">Причины постановки на учет налогоплательщика КПП</td>
+                <td class="value">245201001</td>
+            </tr>
+            <tr>
+                <td class="label">Основной государственный регистрационный номер ОГРН</td>
+                <td class="value">1242300015440</td>
+            </tr>
+
+            <tr class="section-header"><td colspan="2">Код отрасли по ОКВЭД</td></tr>
+            <tr>
+                <td class="label">Основной вид деятельности 45.11</td>
+                <td class="value">Торговля легковыми автомобилями и грузовыми автомобилями малой грузоподъемности.</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 45.31</td>
+                <td class="value">Торговля оптовая автомобильными деталями, узлами и принадлежностями</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 45.32</td>
+                <td class="value">Торговля розничная автомобильными деталями, узлами и принадлежностями</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 45.40.1</td>
+                <td class="value">Торговля оптовая мотоциклами, их деталями, узлами и принадлежностями</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 45.40.2</td>
+                <td class="value">Торговля розничная мотоциклами, их деталями, составными частями и принадлежностями в специализированных магазинах</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 45.40.3</td>
+                <td class="value">Торговля розничная мотоциклами, их деталями, узлами и принадлежностями прочая</td>
+            </tr>
+            <tr>
+                <td class="label">Дополнительный вид деятельности 47.91</td>
+                <td class="value">Торговля розничная по почте или по информационно-коммуникационной сети Интернет</td>
+            </tr>
+
+            <tr class="section-header"><td colspan="2">Банковские реквизиты</td></tr>
+            <tr>
+                <td class="label">Расчетный счет №</td>
+                <td class="value">40702810249000004230</td>
+            </tr>
+            <tr>
+                <td class="label">БИК</td>
+                <td class="value">044525974</td>
+            </tr>
+            <tr>
+                <td class="label">Полное наименование банка</td>
+                <td class="value">КРАСНОЯРСКИЙ РФ АО "РОССЕЛЬХОЗБАНК"</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="copy-bar">
+    <button type="button" onclick="copyAll()">📋 Копировать всё</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('Скопировано');
+        } catch (e) {
+            showToast('Ошибка копирования');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Скопировано: ' + text.substring(0, 30) + (text.length > 30 ? '…' : ''));
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('td.value').forEach(td => {
+            if (td.querySelector('.copy-btn')) return;
+            const text = td.textContent.trim();
+            if (!text) return;
+            td.innerHTML = '';
+            const wrap = document.createElement('div');
+            wrap.className = 'value-wrap';
+            const span = document.createElement('span');
+            span.className = 'value-text';
+            span.textContent = text;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'copy-btn';
+            btn.textContent = 'Копировать';
+            btn.title = 'Копировать значение';
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                copyTextToClipboard(text);
+            });
+            wrap.appendChild(span);
+            wrap.appendChild(btn);
+            td.appendChild(wrap);
+        });
+    });
+
+    function copyAll() {
+        const content = document.getElementById('documentContent');
+        const clone = content.cloneNode(true);
+        clone.querySelectorAll('.copy-btn').forEach(el => el.remove());
+
+        let text = clone.innerText || clone.textContent || '';
+        text = text.replace(/\n{3,}/g, '\n\n');
+        text = text.replace(/[ \t]+/g, ' ');
+        text = text.replace(/\n /g, '\n');
+        text = text.trim();
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ Весь документ скопирован');
+            }).catch(() => {
+                fallbackCopy(text);
+            });
+        } else {
+            fallbackCopy(text);
+        }
+    }
+</script>
+
+</body>
+</html>
